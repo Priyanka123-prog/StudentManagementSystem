@@ -1,0 +1,130 @@
+
+<div class="container mt-5">
+
+  <div class="card shadow">
+
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Registration Form </h4>
+    </div>
+
+    <div class="card-body">
+
+      <form #form="ngForm">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Student Name</label>
+            <input
+              type="text"
+              class="form-control"
+              name="studentName"
+              [(ngModel)]="student.studentName"
+              placeholder="Enter student name">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Student Email</label>
+            <input
+                type="email"
+                class="form-control"
+                name="studentEmail"
+                [(ngModel)]="student.studentEmail"
+                placeholder="Enter student email">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Student Mobile No</label>
+            <input
+              type="text"
+              class="form-control"
+              name="studentMobileNo"
+              [(ngModel)]="student.studentMobileNo"
+              placeholder="Enter student Mobile number">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Student DOB</label>
+            <input
+              type="date"
+              name="studentDOB"
+              [(ngModel)]="student.studentDOB"
+              class="form-control">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Student Address</label>
+            <input
+              type="text"
+              class="form-control"
+              name="studentAddress"
+              [(ngModel)]="student.studentAddress"
+              placeholder="Enter student Address">
+          </div>
+
+        </div>
+        
+        <button
+          type="button" class="btn btn-success"(click)="isActive ? onSave() : updateStudent(student.studentId)">
+
+          {{ isActive ? 'Save student' : 'Update student' }}
+
+          </button>
+        <button type="reset" class="btn btn-secondary ms-2" (click)="clear()">
+          Cancel
+        </button><br><br>
+        <h5 class="text-success">{{result}}</h5>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="container mt-4">
+
+  <div class="card shadow">
+
+    <div class="card-header bg-dark text-white">
+      <h4 class="mb-0">Student List</h4>
+    </div>
+
+    <div class="card-body table-responsive">
+
+      <table class="table table-bordered table-striped table-hover">
+
+        <thead class="table-primary">
+          <tr>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Student Email</th>
+            <th>Student DOB</th>
+            <th>Student Mobile No</th>
+            <th>Student Address</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of studentList()">
+            <td>{{item.studentId}}</td>
+            <td>{{item.studentName}}</td>
+            <td>{{item.studentEmail}}</td>
+            <td>{{item.studentDOB | date:'dd-MM-yyyy'}}</td>
+            <td>{{item.studentMobileNo}}</td>
+            <td>{{item.studentAddress}}</td>
+            <td>
+              <button class="btn btn-warning btn-sm" (click)="findStudent(item.studentId)">Edit</button>
+              <button class="btn btn-danger btn-sm ms-2" (click)="deleteStudent(item.studentId)">Delete</button>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+  </div>
+
+</div>
